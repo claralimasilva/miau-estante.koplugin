@@ -1,0 +1,24 @@
+name: Publicar prévia 2.0.14-beta1
+on:
+  push:
+    branches: ['preview/estante-2.0.14-beta1']
+permissions:
+  contents: write
+jobs:
+  preview:
+    if: github.repository == 'claralimasilva/miau-estante.koplugin'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Conferir pacote
+        run: |
+          echo 'eaadcf2891d1ce03eb1f6ec8c2743be3f4f8ed5c175a795488e7ce64a7cda975  Miau-Estante-2.0.14-beta1.zip' | sha256sum -c -
+          unzip -tq Miau-Estante-2.0.14-beta1.zip
+      - name: Publicar apenas a pré-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v2.0.14-beta1 Miau-Estante-2.0.14-beta1.zip --target "$GITHUB_SHA" --prerelease --latest=false --title 'Miau Estante 2.0.14-beta1 · prévia de estabilidade [BETA]' --notes-file PREVIEW-2.0.14.md
