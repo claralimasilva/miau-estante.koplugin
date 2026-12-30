@@ -1,0 +1,29 @@
+MIAU  /  BOOKENDS     •     EPUB em retrato     •     1072 × 1448
+
+Para aprovar antes de instalar, abra Miau-Bookends.png. Em previas/ há uma página simulada em tamanho natural para cada modo. Só os arquivos de bookends_backgrounds/ são fundos limpos.
+
+INSTALAÇÃO
+1. Com o Bookends instalado e o KOReader fechado, copie as duas pastas abaixo para dentro de koreader/settings/. Mescle com as pastas existentes, preservando os demais arquivos. Se já houver um arquivo de mesmo nome, guarde uma cópia antes de substituí-lo.
+   koreader/settings/bookends_presets/       8 arquivos .lua
+   koreader/settings/bookends_backgrounds/  16 arquivos .png
+2. Abra um EPUB em retrato e ative o Bookends. Para preservar a configuração atual, use Save current as new preset. Em Bookends → Preset → Preset library → My presets, toque no nome desejado e em Apply.
+3. Em Bookends settings → Page background → Image, escolha o PNG de mesmo tema. Use This book para testar em um único livro. Em Scaling, escolha Stretch. Mantenha os dois PNGs juntos. O Bookends usa o arquivo .dark.png automaticamente no modo noturno. Ao trocar de preset, troque também a imagem.
+
+TEMA                 NOME BASE
+Miau · Jardim        miau-jardim
+Miau · Botânico      miau-botanico
+Miau · Luar          miau-luar
+Miau · Patinhas      miau-patinhas
+Miau · Laços         miau-lacos
+Miau · Biblioteca    miau-biblioteca
+Miau · Arabescos     miau-arabescos
+Miau · Nana          miau-nana
+
+LEITURA
+O título vem do sumário do EPUB e pode ficar vazio se o livro não informar a seção. A barra mostra o avanço no livro. Na parte inferior ficam hora em 24 h, página atual, total, percentual e carga da bateria.
+As margens do texto pertencem ao KOReader. Para reproduzir a prévia, deixe aproximadamente 8% nas laterais e 7% acima e abaixo (cerca de 82 e 101 pixels físicos). Se o rodapé nativo aparecer em duplicidade, desative a barra de status nativa. A fonte, a escala e o título do capítulo podem mudar o resultado. Para voltar, reaplique o preset anterior e restaure a imagem anterior separadamente.
+
+VERIFICAÇÃO
+Lua 5.1.5, loadPresetFile e validatePreset do plugin, reconhecimento dos pares por bookends_page_background.entries, checagem de margens e inversão pixel a pixel. Sem teste físico no Kindle.
+Plugin https://github.com/AndyHazz/bookends.koplugin/tree/c953d78f17e06fae8e4ebf7ead21f85ea0d2658f
+Galeria https://github.com/AndyHazz/bookends-presets/tree/232fbb8313e9476cbc8196ff45b84582e9c4acb4
